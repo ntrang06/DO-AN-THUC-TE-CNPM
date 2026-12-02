@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "dattcnpm"
+rootProject.name = "mmra"
 include(":app")
  

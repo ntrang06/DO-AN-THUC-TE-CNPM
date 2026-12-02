@@ -1,47 +1,48 @@
+
+from pathlib import Path
+
 import firebase_admin
+from firebase_admin import auth, credentials
 
-from firebase_admin import credentials, firestore
-
-from app.core.config import (
-    FIREBASE_CREDENTIALS_PATH,
-    FIREBASE_PROJECT_ID,
-)
+from app.core.config import get_settings
 
 
-def initialize_firebase():
-    """
-    Khởi tạo Firebase Admin SDK.
-    Nếu Firebase đã được khởi tạo thì sử dụng lại instance hiện tại.
-    """
+def get_firebase_app() -> firebase_admin.App:
+    settings = get_settings()
 
     try:
         return firebase_admin.get_app()
     except ValueError:
         pass
 
-    if not FIREBASE_CREDENTIALS_PATH.exists():
-        raise FileNotFoundError(
-            f"Không tìm thấy Firebase credentials: "
-            f"{FIREBASE_CREDENTIALS_PATH}"
+    credential_path = settings.firebase_credentials_path
+
+    if credential_path:
+        path = Path(credential_path)
+
+        if not path.is_absolute():
+            path = Path.cwd() / path
+
+        if not path.is_file():
+            raise FileNotFoundError(
+                "Firebase service account file was not found."
+            )
+
+        credential = credentials.Certificate(str(path))
+    else:
+        # Use Application Default Credentials in deployed environments.
+        credential = credentials.ApplicationDefault()
+
+    try:
+        return firebase_admin.initialize_app(
+            credential,
+            options={
+                "projectId": settings.firebase_project_id,
+            },
         )
+    except ValueError:
+        return firebase_admin.get_app()
 
-    credential = credentials.Certificate(
-        str(FIREBASE_CREDENTIALS_PATH)
-    )
-
-    return firebase_admin.initialize_app(
-        credential,
-        {
-            "projectId": FIREBASE_PROJECT_ID
-        }
-    )
-
-
-def get_firestore_client():
-    """
-    Trả về Firestore client của Firebase project.
-    """
-
-    app = initialize_firebase()
-
-    return firestore.client(app)
+def get_firebase_auth():
+    app = get_firebase_app()
+    return auth, app

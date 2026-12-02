@@ -1,40 +1,60 @@
-from contextlib import asynccontextmanager
+
+import logging
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.requests import Request
 
 from app.api.v1.router import api_router
-from app.core.config import API_V1_PREFIX, APP_NAME
-from app.core.firebase import initialize_firebase
+from app.core.config import get_settings
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    initialize_firebase()
-    yield
-
+settings = get_settings()
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title=APP_NAME,
-    description="MMRA Backend API",
-    version="1.0.0",
-    lifespan=lifespan,
+    title=settings.app_name,
+    description="Backend API for Medication Management and Reminder Assistant",
+    version="0.1.0",
 )
+
+# CORS configuration for local Web Admin development
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.middleware("http")
+async def log_development_request_status(request: Request, call_next):
+    response = await call_next(request)
+    if settings.app_env.lower() == "development":
+        logger.info(
+            "[request-diagnostic] method=%s path=%s request_id=%s http_status=%s",
+            request.method,
+            request.url.path,
+            request.headers.get("x-request-id", "missing"),
+            response.status_code,
+        )
+    return response
 
 app.include_router(
     api_router,
-    prefix=API_V1_PREFIX,
+    prefix=settings.api_v1_prefix,
 )
 
 
-@app.get("/", tags=["Health"])
-def health_check():
+@app.get("/", include_in_schema=False)
+def root():
     return {
-        "message": "MMRA Backend is running"
-    }
-
-
-@app.get("/health", tags=["Health"])
-def health():
-    return {
-        "status": "ok"
+        "message": "Welcome to MMRA Backend",
+        "status": "running",
     }
