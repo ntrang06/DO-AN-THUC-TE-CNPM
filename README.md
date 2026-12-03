@@ -20,8 +20,8 @@
 
 <p align="center">
  ỨNG DỤNG HỖ TRỢ NHẮC NHỞ UỐNG THUỐC - MMRA 
+  
  ĐỒ ÁN THỰC TẾ CÔNG NGHỆ PHẦN MỀM
-  <strong>Đồ án môn học: Lập trình Thiết bị Di động – Nhóm J</strong>
 </p>
 
 ---
