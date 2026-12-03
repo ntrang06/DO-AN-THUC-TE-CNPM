@@ -152,14 +152,13 @@ Cấu hình các biến `VITE_FIREBASE_*` và `VITE_API_BASE_URL` trong file `.e
 
 ## 6. Phân công công việc
 
-| STT | Thành viên                       | Công việc phụ trách                                                                                                                                  | Tỷ lệ    |
-| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- 
-| 1   | **Bùi Ngọc Trang – Nhóm trưởng** | Phụ trách chính ứng dụng Android; tích hợp Backend, lịch uống, thông báo, Family; kiểm thử Mobile, sửa lỗi, triển khai hệ thống và tổng hợp báo cáo. 
-| 2   | **Thái Thanh Trúc**              | Phụ trách Web Admin, Backend quản trị, xác thực và phân quyền; tích hợp Web với API, kiểm thử và xử lý lỗi các chức năng liên quan.                
-| 3   | **Nguyễn Minh Thư**              | Frontend Android, luồng điều hướng và API CRUD thuốc; chạy thử một số chức năng, hỗ trợ tài liệu và chuẩn bị vấn đáp.               
+## 6. Phân công công việc
 
-
-Tỷ lệ trên là mức phân công và đánh giá đóng góp nội bộ của nhóm. Các thành viên phối hợp hoàn thiện tài liệu, báo cáo và chuẩn bị demo theo phạm vi công việc được giao.
+| STT | Thành viên | Công việc phụ trách |
+|---|---|---|
+| 1 | **Bùi Ngọc Trang – Nhóm trưởng** | Phụ trách chính ứng dụng Android; tích hợp Backend, lịch uống, thông báo, Family; kiểm thử Mobile, sửa lỗi, triển khai hệ thống và tổng hợp báo cáo. |
+| 2 | **Thái Thanh Trúc** | Phụ trách Web Admin, Backend quản trị, xác thực và phân quyền; tích hợp Web với API, kiểm thử và xử lý lỗi các chức năng liên quan. |
+| 3 | **Nguyễn Minh Thư** | Hỗ trợ tìm hiểu Frontend Android, luồng điều hướng và API CRUD thuốc; chạy thử một số chức năng, hỗ trợ tài liệu và chuẩn bị vấn đáp. |
 
 ## 7. Kiểm thử và kết quả
 
