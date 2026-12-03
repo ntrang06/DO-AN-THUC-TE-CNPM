@@ -19,11 +19,10 @@
 ---
 
 <p align="center">
- ỨNG DỤNG HỖ TRỢ NHẮC NHỞ UỐNG THUỐC - MMRA 
-  
- ĐỒ ÁN THỰC TẾ CÔNG NGHỆ PHẦN MỀM
-</p>
 
+ ĐỒ ÁN THỰC TẾ CÔNG NGHỆ PHẦN MỀM - ỨNG DỤNG HỖ TRỢ NHẮC NHỞ UỐNG THUỐC 
+  
+</p>
 ---
 
 ## 1. Giới thiệu
