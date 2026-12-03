@@ -18,14 +18,6 @@
 
 ---
 
-<p align="center">
- ỨNG DỤNG HỖ TRỢ NHẮC NHỞ UỐNG THUỐC - MMRA 
- ĐỒ ÁN THỰC TẾ CÔNG NGHỆ PHẦN MỀM
-  <strong>Đồ án môn học: Lập trình Thiết bị Di động – Nhóm J</strong>
-</p>
-
----
-
 ## 1. Giới thiệu
 
 **MMRA (Medication Management and Reminder Assistant)** là hệ thống hỗ trợ người dùng quản lý thuốc cá nhân, thiết lập lịch uống thuốc, nhận thông báo nhắc nhở và theo dõi lịch sử sử dụng thuốc.
